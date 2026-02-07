@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Opening Lab | Professional Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Chessboard.js Dependencies -->
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+
+    <style>
+      :root {
+        --stone-950: #0c0a09;
+        --stone-900: #1c1917;
+        --stone-800: #292524;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--stone-950);
+        color: #f5f5f4;
+        overflow-x: hidden;
+        /* Prevent mobile pull-to-refresh and improve scrolling */
+        overscroll-behavior-y: contain;
+      }
+
+      .serif-theory {
+        font-family: 'Lora', serif;
+      }
+
+      .mono-ui {
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      /* High-Contrast Clinical Board Theme */
+      .white-1e1d7 {
+        background-color: #dee3e6 !important;
+        color: #94a3b8 !important;
+      }
+      
+      .black-3c85d {
+        background-color: #64748b !important;
+        color: #cbd5e1 !important;
+      }
+
+      .board-b72b1 {
+        border: 1px solid var(--stone-800) !important;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        /* Using transform for smoother transitions */
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+        touch-action: none;
+      }
+
+      /* GPU Accelerated Pieces */
+      .piece-417db {
+        will-change: transform;
+        backface-visibility: hidden;
+        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      }
+
+      .board-active-white {
+        box-shadow: 0 0 40px rgba(255, 255, 255, 0.08), 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        border-color: rgba(255, 255, 255, 0.3) !important;
+      }
+
+      .board-active-black {
+        box-shadow: 0 0 40px rgba(100, 116, 139, 0.15), 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        border-color: rgba(100, 116, 139, 0.5) !important;
+      }
+
+      .notation-322f9 {
+        font-weight: 700 !important;
+        font-size: 10px !important;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      /* Move Highlighting - Surgical Precision */
+      .highlight-move {
+        box-shadow: inset 0 0 0 3px rgba(34, 197, 94, 0.4) !important;
+        background-color: rgba(34, 197, 94, 0.08) !important;
+      }
+
+      .hint-square {
+        box-shadow: inset 0 0 0 3px rgba(16, 185, 129, 0.3) !important;
+      }
+
+      /* Custom scrollbar - Professional Studio Style */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #44403c;
+        border-radius: 2px;
+      }
+
+      @keyframes pulse-ring {
+        0% { transform: scale(.8); opacity: 0.5; }
+        50% { transform: scale(1.1); opacity: 1; }
+        100% { transform: scale(.8); opacity: 0.5; }
+      }
+
+      .turn-glow {
+        animation: pulse-ring 2s infinite ease-in-out;
+      }
+
+      /* Reduce Tap Highlight Latency on Mobile */
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "chess.js": "https://esm.sh/chess.js@^1.4.0",
+    "canvas-confetti": "https://esm.sh/canvas-confetti@^1.9.4"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

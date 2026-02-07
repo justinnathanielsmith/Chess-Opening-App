@@ -1,0 +1,5 @@
+{
+  "name": "Grandmaster Opening Trainer",
+  "description": "A sophisticated chess opening trainer focused on the Ruy Lopez. Features interactive board, move validation, AI-powered coaching explanations via Gemini, and opponent automation.",
+  "requestFramePermissions": []
+}
