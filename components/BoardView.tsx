@@ -118,4 +118,4 @@ const BoardView: React.FC<BoardViewProps> = ({
   );
 };
 
-export default BoardView;
+export default React.memo(BoardView);

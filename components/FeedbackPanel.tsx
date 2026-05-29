@@ -75,4 +75,4 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({ status }) => {
   );
 };
 
-export default FeedbackPanel;
+export default React.memo(FeedbackPanel);

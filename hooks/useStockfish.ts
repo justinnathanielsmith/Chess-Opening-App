@@ -1,6 +1,8 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 
+const globalEvalCache = new Map<string, string>();
+
 export function useStockfish() {
   const workerRef = useRef<Worker | null>(null);
   const [isReady, setIsReady] = useState(false);
@@ -31,6 +33,11 @@ export function useStockfish() {
 
   const evaluate = useCallback((fen: string, depth: number = 12): Promise<string> => {
     return new Promise((resolve) => {
+      const cacheKey = `${fen}_${depth}`;
+      if (globalEvalCache.has(cacheKey)) {
+        return resolve(globalEvalCache.get(cacheKey)!);
+      }
+
       if (!workerRef.current) return resolve('0.0');
 
       const worker = workerRef.current;
@@ -55,6 +62,8 @@ export function useStockfish() {
             
             // Once we get a score for the desired depth, stop
             if (line.includes(`depth ${depth}`)) {
+              const finalScore = type === 'cp' ? (value > 0 ? `+${(value / 100).toFixed(1)}` : (value / 100).toFixed(1)) : `#${value}`;
+              globalEvalCache.set(cacheKey, finalScore);
               worker.removeEventListener('message', onMessage);
               worker.postMessage('stop');
             }

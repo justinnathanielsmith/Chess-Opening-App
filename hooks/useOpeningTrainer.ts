@@ -58,6 +58,8 @@ const selectBotResponse = (node: OpeningNode): OpeningNode | null => {
   return options[Math.floor(Math.random() * options.length)];
 };
 
+const EMPTY_ARROWS: string[][] = [];
+
 const createInitialState = (repertoire: OpeningRepertoire, isMuted: boolean = false): TrainerState => {
   const isPlayerWhite = repertoire.playerColor === 'w';
   return {
@@ -74,7 +76,7 @@ const createInitialState = (repertoire: OpeningRepertoire, isMuted: boolean = fa
     lastMoveSquares: null,
     isMuted,
     isComplete: false,
-    arrows: repertoire.root.arrows || [],
+    arrows: repertoire.root.arrows || EMPTY_ARROWS,
     missteps: 0
   };
 };
@@ -122,7 +124,7 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
         lastMoveSquares: { from: move.from, to: move.to },
         isPlayerTurn: false,
         isComplete,
-        arrows: matchedNode.arrows || [],
+        arrows: matchedNode.arrows || EMPTY_ARROWS,
         feedback: { 
           message: isComplete ? "Theoretical Mastery Achieved" : "Optimal Candidate Confirmed", 
           type: 'success',
@@ -148,7 +150,7 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
         lastMoveSquares: null,
         isPlayerTurn: true,
         isComplete: isCompleteAfterBot,
-        arrows: nextNode.arrows || [],
+        arrows: nextNode.arrows || EMPTY_ARROWS,
         feedback: { 
           message: isCompleteAfterBot ? "Repertoire Cycle Complete" : `Response: ${nextNode.san}`, 
           type: 'info',
@@ -175,7 +177,7 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
         isPlayerTurn,
         isComplete: false,
         lastMoveSquares: null,
-        arrows: [],
+        arrows: EMPTY_ARROWS,
         feedback: {
           message: "Positional Injection Successful",
           type: 'warning',
@@ -250,7 +252,7 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
         lastMoveSquares: null,
         isPlayerTurn,
         isComplete: false,
-        arrows: nodeCursor.arrows || [],
+        arrows: nodeCursor.arrows || EMPTY_ARROWS,
         feedback: {
           message: "Tactical Regression Initiated",
           type: 'info',

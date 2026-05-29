@@ -57,4 +57,4 @@ const MoveHistory: React.FC<MoveHistoryProps> = ({ moves, currentMoveIndex }) =>
   );
 };
 
-export default MoveHistory;
+export default React.memo(MoveHistory);

@@ -1,0 +1,3 @@
+## 2024-05-29 - [React Controlled Inputs & Heavy Wrapper Components]
+**Learning:** [When dealing with controlled text inputs (like the FEN ingestion terminal), tying input state directly to the main component without memoizing heavy child components (like `chessboard.js` via `BoardView`) causes massive cascading re-renders on every keystroke. Array object referential equality is also critical for memoization `(arrows: repertoire.root.arrows || EMPTY_ARROWS)`.]
+**Action:** [Always `React.memo` heavy visual components that take complex objects, ensure arrays are reference-stable, and wrap callbacks in `useCallback` when passed to memoized children to prevent the React Virtual DOM from thrashing.]
