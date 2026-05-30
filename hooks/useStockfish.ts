@@ -1,6 +1,8 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 
+const evaluationCache = new Map<string, string>();
+
 export function useStockfish() {
   const workerRef = useRef<Worker | null>(null);
   const [isReady, setIsReady] = useState(false);
@@ -31,9 +33,15 @@ export function useStockfish() {
 
   const evaluate = useCallback((fen: string, depth: number = 12): Promise<string> => {
     return new Promise((resolve) => {
+      const cacheKey = `${fen}@${depth}`;
+      if (evaluationCache.has(cacheKey)) {
+        return resolve(evaluationCache.get(cacheKey)!);
+      }
+
       if (!workerRef.current) return resolve('0.0');
 
       const worker = workerRef.current;
+      let latestScore = '0.0';
       
       const onMessage = (e: MessageEvent) => {
         const line = e.data;
@@ -48,17 +56,24 @@ export function useStockfish() {
             // Format evaluation
             if (type === 'cp') {
               const score = (value / 100).toFixed(1);
-              resolve(value > 0 ? `+${score}` : score);
+              latestScore = value > 0 ? `+${score}` : score;
             } else {
-              resolve(`#${value}`); // Mate in X
+              latestScore = `#${value}`; // Mate in X
             }
             
-            // Once we get a score for the desired depth, stop
+            // Resolve only once the desired depth calculation is fully complete
             if (line.includes(`depth ${depth}`)) {
               worker.removeEventListener('message', onMessage);
               worker.postMessage('stop');
+              evaluationCache.set(cacheKey, latestScore);
+              resolve(latestScore);
             }
           }
+        } else if (line.includes('bestmove')) {
+          // Fallback: Engine finished searching or found a mate before reaching the requested depth
+          worker.removeEventListener('message', onMessage);
+          evaluationCache.set(cacheKey, latestScore);
+          resolve(latestScore);
         }
       };
 
