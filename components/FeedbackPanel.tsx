@@ -13,7 +13,7 @@ interface FeedbackPanelProps {
   status: FeedbackStateWithExtra;
 }
 
-const FeedbackPanel: React.FC<FeedbackPanelProps> = ({ status }) => {
+const FeedbackPanel: React.FC<FeedbackPanelProps> = React.memo(({ status }) => {
   const getIcon = () => {
     switch (status.type) {
       case 'success': return <Check className="w-3 h-3 text-emerald-500" />;
@@ -73,6 +73,6 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({ status }) => {
       </div>
     </div>
   );
-};
+});
 
 export default FeedbackPanel;

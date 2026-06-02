@@ -57,9 +57,9 @@ const OpeningTrainer: React.FC = () => {
     }
   }, [state.feedback.type, state.feedback.evaluation, state.fen, evaluate]);
 
-  const handleBoardIntent = (intent: { type: 'USER_MOVE_ATTEMPTED'; source: string; target: string }) => {
+  const handleBoardIntent = useCallback((intent: { type: 'USER_MOVE_ATTEMPTED'; source: string; target: string }) => {
     dispatch({ type: 'MOVE_ATTEMPTED', source: intent.source, target: intent.target });
-  };
+  }, [dispatch]);
 
   const validateMove = useCallback((source: string, target: string): boolean => {
     const game = new Chess(state.fen);

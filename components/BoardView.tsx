@@ -18,7 +18,7 @@ interface BoardViewProps {
   arrows?: string[][]; // Custom arrows [from, to]
 }
 
-const BoardView: React.FC<BoardViewProps> = ({ 
+const BoardView: React.FC<BoardViewProps> = React.memo(({
   fen, 
   orientation = 'white', 
   onIntent,
@@ -30,6 +30,14 @@ const BoardView: React.FC<BoardViewProps> = ({
   const boardId = useRef(`board-${Math.random().toString(36).substr(2, 9)}`);
   const boardInstance = useRef<any>(null);
 
+  const intentRef = useRef(onIntent);
+  const validateRef = useRef(onValidateMove);
+
+  useEffect(() => {
+    intentRef.current = onIntent;
+    validateRef.current = onValidateMove;
+  }, [onIntent, onValidateMove]);
+
   useEffect(() => {
     if (!window.Chessboard) return;
 
@@ -40,13 +48,13 @@ const BoardView: React.FC<BoardViewProps> = ({
       pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
       onDrop: (source: string, target: string) => {
         // Immediate validation to provide 'snapback' feedback
-        if (onValidateMove && !onValidateMove(source, target)) {
+        if (validateRef.current && !validateRef.current(source, target)) {
           // The intent is still sent so the reducer can play the error sound and update feedback
-          onIntent({ type: 'USER_MOVE_ATTEMPTED', source, target });
+          if (intentRef.current) intentRef.current({ type: 'USER_MOVE_ATTEMPTED', source, target });
           return 'snapback';
         }
         
-        onIntent({ type: 'USER_MOVE_ATTEMPTED', source, target });
+        if (intentRef.current) intentRef.current({ type: 'USER_MOVE_ATTEMPTED', source, target });
       },
       // Optimized speeds for professional "snappy" feel
       moveSpeed: 200,
@@ -116,6 +124,6 @@ const BoardView: React.FC<BoardViewProps> = ({
       className="touch-none chessboard-container relative select-none"
     />
   );
-};
+});
 
 export default BoardView;
