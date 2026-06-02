@@ -1,12 +1,12 @@
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useMemo } from 'react';
 
 interface MoveHistoryProps {
   moves: string[];
   currentMoveIndex: number;
 }
 
-const MoveHistory: React.FC<MoveHistoryProps> = ({ moves, currentMoveIndex }) => {
+const MoveHistory: React.FC<MoveHistoryProps> = React.memo(({ moves, currentMoveIndex }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -15,10 +15,13 @@ const MoveHistory: React.FC<MoveHistoryProps> = ({ moves, currentMoveIndex }) =>
     }
   }, [moves]);
 
-  const movePairs: { white: string; black?: string }[] = [];
-  for (let i = 0; i < moves.length; i += 2) {
-    movePairs.push({ white: moves[i], black: moves[i + 1] });
-  }
+  const movePairs = useMemo(() => {
+    const pairs: { white: string; black?: string }[] = [];
+    for (let i = 0; i < moves.length; i += 2) {
+      pairs.push({ white: moves[i], black: moves[i + 1] });
+    }
+    return pairs;
+  }, [moves]);
 
   return (
     <div className="flex flex-col h-full bg-stone-900 border border-stone-800 overflow-hidden shadow-inner">
@@ -55,6 +58,6 @@ const MoveHistory: React.FC<MoveHistoryProps> = ({ moves, currentMoveIndex }) =>
       </div>
     </div>
   );
-};
+});
 
 export default MoveHistory;
