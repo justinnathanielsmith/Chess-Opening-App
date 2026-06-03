@@ -1,0 +1,3 @@
+## 2025-06-03 - Lazy Initialization of Expensive Objects in Reducers
+**Learning:** In this codebase, instantiating `new Chess(fen)` from `chess.js` is a relatively expensive operation that causes performance drops (e.g., blocking the main thread during quick state transitions). Doing it unconditionally at the top of a React reducer (like `trainerReducer`) means it runs on every dispatched action, even those that don't need chess logic (like muting audio or updating evaluations).
+**Action:** Always ensure that expensive external objects are lazily initialized only within the specific execution paths (`switch` cases) that require them to avoid unnecessary performance overhead.
