@@ -1,0 +1,3 @@
+## 2024-10-25 - Expensive Initialization in Reducers
+**Learning:** Instantiating `new Chess(fen)` from `chess.js` is a relatively expensive operation that causes performance drops when eagerly executed in reducers (which are called on every state update, including UI-only events).
+**Action:** Always ensure that `new Chess(fen)` or similarly expensive operations are lazily initialized only within the specific execution paths (e.g., specific `switch` cases) that actually require them.
