@@ -80,10 +80,10 @@ const createInitialState = (repertoire: OpeningRepertoire, isMuted: boolean = fa
 };
 
 function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerState {
-  const game = new Chess(state.fen);
-
   switch (action.type) {
     case 'MOVE_ATTEMPTED': {
+      // ⚡ Bolt: Lazily initialize Chess.js only when needed to avoid performance drops on UI actions
+      const game = new Chess(state.fen);
       const { source, target } = action;
       let move: Move;
       try {
@@ -135,6 +135,8 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
       const nextNode = selectBotResponse(state.currentNode);
       if (!nextNode) return { ...state, isComplete: true };
 
+      // ⚡ Bolt: Lazily initialize Chess.js only when needed
+      const game = new Chess(state.fen);
       game.move(nextNode.san);
       const isCompleteAfterBot = !nextNode.next && (!nextNode.variations || nextNode.variations.length === 0);
 
@@ -203,6 +205,8 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
         potentialMoves.push(...state.currentNode.variations.map(v => v.san));
       }
 
+      // ⚡ Bolt: Lazily initialize Chess.js only when needed
+      const game = new Chess(state.fen);
       const hintArrows = potentialMoves.map(san => {
         try {
           const move = game.move(san);

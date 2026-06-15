@@ -1,0 +1,3 @@
+## 2024-06-15 - Reducer Performance Optimization
+**Learning:** The application instantiates `new Chess(fen)` from `chess.js` unconditionally in the Redux-like `trainerReducer` hook on every action dispatch. Since `new Chess(fen)` validates FEN and does an entire parsing of the position, it is an expensive operation that tanks performance when doing unrelated things like mutating UI state, toggling sound, or storing eval data.
+**Action:** Always verify if expensive class instantiations inside reducers/hooks are actually needed for every action type. Use lazy initialization, declaring variables locally only in specific execution paths (like switch statement cases) where they are needed to prevent bottlenecks.
