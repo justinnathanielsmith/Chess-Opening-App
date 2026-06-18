@@ -1,0 +1,3 @@
+## 2025-02-20 - Expensive Reducer Instantiations
+**Learning:** In this codebase, instantiating `new Chess(fen)` from `chess.js` is a relatively expensive operation that causes performance drops in reducers when called indiscriminately on every action.
+**Action:** Always lazily initialize `new Chess(fen)` inside specific switch block cases or execution paths that actually require it to manipulate or inspect the board state, rather than at the top level of reducers or handlers.
