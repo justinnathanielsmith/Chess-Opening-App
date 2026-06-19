@@ -1,0 +1,3 @@
+## 2025-03-08 - Lazy Initialization of Chess Object in Reducers
+**Learning:** In this React app using `chess.js`, instantiating a `new Chess(state.fen)` object unconditionally at the top of a reducer function causes significant performance drops, especially since reducers are run frequently, sometimes even on actions that don't change the game state (like `TOGGLE_MUTE`).
+**Action:** Always lazily initialize expensive objects like `new Chess(fen)` only within the specific case blocks (or conditional execution paths) that actually require them. This avoids unnecessary computation and garbage collection overhead.
