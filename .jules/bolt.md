@@ -1,0 +1,3 @@
+## 2024-10-24 - Chess.js Instantiation Bottleneck in React Reducers
+**Learning:** Instantiating `new Chess(fen)` from `chess.js` is a relatively expensive operation that parses FEN strings and initializes a complex game state. Placing it at the top of a React reducer causes this expensive operation to run on *every* dispatched action, including entirely unrelated ones like UI toggles or receiving async evaluation scores, leading to unnecessary frame drops and blocking the main thread.
+**Action:** Always lazily instantiate heavy objects like `new Chess()` strictly inside the `case` blocks of reducers (or conditionals) that explicitly require them, avoiding global instantiation per reducer call. Ensure proper scope mapping when applying this optimization.
