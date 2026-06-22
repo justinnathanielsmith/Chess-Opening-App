@@ -1,0 +1,3 @@
+## 2023-10-27 - Lazy instantiation of Chess.js in reducers
+**Learning:** In this codebase, instantiating `new Chess(fen)` is a relatively expensive operation that causes performance drops if executed indiscriminately inside state reducers (e.g., when merely toggling mute or opening a hint).
+**Action:** Always lazily instantiate `chess.js` objects only within the specific switch cases/execution paths that require game logic, ensuring proper variable scoping to prevent errors.
