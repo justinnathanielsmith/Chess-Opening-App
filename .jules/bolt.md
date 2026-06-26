@@ -1,0 +1,3 @@
+## 2026-06-26 - Lazy initialization of Chess in Reducer
+**Learning:** Instantiating `new Chess()` from `chess.js` is a relatively expensive operation. Top-level initialization in React reducers (like `trainerReducer`) causes unnecessary performance drops on non-board-state actions (e.g., `EVALUATION_RECEIVED`, `TOGGLE_MUTE`) that don't need the chess board object.
+**Action:** Always lazily instantiate expensive objects like `new Chess()` only within the specific switch cases or execution paths that actually require them, ensuring proper variable scoping to prevent ReferenceErrors.
