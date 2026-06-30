@@ -80,10 +80,9 @@ const createInitialState = (repertoire: OpeningRepertoire, isMuted: boolean = fa
 };
 
 function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerState {
-  const game = new Chess(state.fen);
-
   switch (action.type) {
     case 'MOVE_ATTEMPTED': {
+      const game = new Chess(state.fen);
       const { source, target } = action;
       let move: Move;
       try {
@@ -132,6 +131,7 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
     }
 
     case 'BOT_MOVE_EXECUTED': {
+      const game = new Chess(state.fen);
       const nextNode = selectBotResponse(state.currentNode);
       if (!nextNode) return { ...state, isComplete: true };
 
@@ -197,6 +197,7 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
     case 'SHOW_HINT': {
       if (state.isComplete || !state.isPlayerTurn) return state;
 
+      const game = new Chess(state.fen);
       const potentialMoves: string[] = [];
       if (state.currentNode.next) potentialMoves.push(state.currentNode.next.san);
       if (state.currentNode.variations) {
