@@ -80,10 +80,10 @@ const createInitialState = (repertoire: OpeningRepertoire, isMuted: boolean = fa
 };
 
 function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerState {
-  const game = new Chess(state.fen);
-
   switch (action.type) {
     case 'MOVE_ATTEMPTED': {
+      // Lazily instantiate game only in actions that need it for performance
+      const game = new Chess(state.fen);
       const { source, target } = action;
       let move: Move;
       try {
@@ -135,6 +135,7 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
       const nextNode = selectBotResponse(state.currentNode);
       if (!nextNode) return { ...state, isComplete: true };
 
+      const game = new Chess(state.fen);
       game.move(nextNode.san);
       const isCompleteAfterBot = !nextNode.next && (!nextNode.variations || nextNode.variations.length === 0);
 
@@ -196,6 +197,8 @@ function trainerReducer(state: TrainerState, action: TrainerIntent): TrainerStat
 
     case 'SHOW_HINT': {
       if (state.isComplete || !state.isPlayerTurn) return state;
+
+      const game = new Chess(state.fen);
 
       const potentialMoves: string[] = [];
       if (state.currentNode.next) potentialMoves.push(state.currentNode.next.san);
