@@ -1,0 +1,3 @@
+## 2024-05-19 - [Lazy Initialization of Chess Instances in Reducers]
+**Learning:** Instantiating `new Chess(fen)` at the top of a reducer means it runs on every single dispatched action, even those completely unrelated to board state (e.g., `TOGGLE_MUTE`, `EVALUATION_RECEIVED`). This causes unnecessary performance overhead, especially on actions triggered rapidly or purely for UI state updates.
+**Action:** When a reducer manages complex state requiring heavy objects like `Chess`, delay the instantiation until inside the specific `case` statements that actually use it. Additionally, be mindful to place it after any early return conditions within those cases to further minimize execution.
