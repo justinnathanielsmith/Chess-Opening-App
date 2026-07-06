@@ -1,0 +1,3 @@
+## 2024-05-24 - Lazy Instantiation in React Reducers
+**Learning:** Instantiating objects from external libraries (like `new Chess(fen)` from `chess.js`) at the top level of a React reducer causes significant overhead because the instantiation runs on *every* dispatched action (e.g., mute toggles), even if the action doesn't require the object.
+**Action:** Always instantiate expensive objects lazily within the specific switch-cases that actually need them, ensuring proper scope.
