@@ -1,0 +1,3 @@
+## 2025-07-07 - [Lazy Initialization in Reducers]
+**Learning:** Instantiating `new Chess(fen)` from `chess.js` is a relatively expensive operation that causes performance drops (e.g., in reducers). Ensure it is lazily initialized only within the specific execution paths that require it, ensuring proper variable scoping to prevent ReferenceErrors.
+**Action:** Always lazily instantiate heavy classes inside specific `case` blocks rather than globally at the top of reducer functions to prevent unnecessary computation on irrelevant actions.
