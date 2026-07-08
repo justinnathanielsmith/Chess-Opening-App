@@ -1,0 +1,3 @@
+## 2024-07-08 - Lazy Initialize Expensive Objects in Reducers
+**Learning:** Instantiating `new Chess(fen)` from `chess.js` unconditionally at the top of a reducer is an expensive operation that causes measurable performance drops, as reducers can be called frequently (e.g. for actions that don't even use the `Chess` instance).
+**Action:** Lazily initialize expensive objects like `new Chess()` only within the specific execution paths (switch cases) that actually require them. Ensure proper block scoping `{}` to prevent `ReferenceErrors`.
